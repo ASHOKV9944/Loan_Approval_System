@@ -1,0 +1,331 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║         🏦 MULTI-AGENT LOAN APPROVAL SYSTEM - SETUP GUIDE 🏦               ║
+║                                                                              ║
+║                    Production-Ready Agentic AI System                        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 PROJECT STRUCTURE
+════════════════════════════════════════════════════════════════════════════════
+
+  Capestone_Ashok/
+  ├── 📁 src/                     Core application
+  │   ├── main.py                FastAPI microservice
+  │   ├── orchestrator.py        LangGraph orchestration
+  │   ├── models.py              Data models
+  │   ├── config.py              Configuration
+  │   └── logger.py              Logging
+  │
+  ├── 📁 agents/                 Domain-specific agents
+  │   ├── applicant_agent.py
+  │   ├── risk_agent.py
+  │   ├── decision_agent.py
+  │   └── compliance_agent.py
+  │
+  ├── 📁 mcp_servers/            MCP Protocol servers
+  │   ├── applicant_mcp.py       (Port 8001)
+  │   ├── risk_mcp.py            (Port 8002)
+  │   ├── decision_mcp.py        (Port 8003)
+  │   └── notification_mcp.py    (Port 8004)
+  │
+  ├── 📁 ui/                     User interface
+  │   └── streamlit_app.py       Web UI (Port 8501)
+  │
+  ├── 📁 tests/                  Test suite
+  │   └── test_models.py
+  │
+  ├── 📁 docs/                   Documentation
+  │   ├── CLAUDE.md              ⭐ Technical reference
+  │   ├── README.md              Overview
+  │   ├── QUICKSTART.md          5-minute setup
+  │   ├── ARCHITECTURE.md        System design
+  │   ├── PROJECT_SUMMARY.md     Implementation summary
+  │   └── INDEX.md               Complete guide
+  │
+  ├── 🔧 Configuration
+  │   ├── requirements.txt
+  │   ├── .env.example
+  │   └── .gitignore
+  │
+  └── 🚀 Scripts
+      ├── start_services.sh      Start all services
+      └── examples.py            Example usage
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚡ QUICK START (5 MINUTES)
+═══════════════════════════════════════════════════════════════════════════════
+
+  STEP 1: Install Dependencies
+  ────────────────────────────
+  $ pip install -r requirements.txt
+
+  STEP 2: Configure Environment
+  ──────────────────────────────
+  $ cp .env.example .env
+  # Edit .env and add your ANTHROPIC_API_KEY
+
+  STEP 3: Start Services
+  ──────────────────────
+  $ chmod +x start_services.sh
+  $ ./start_services.sh
+
+  STEP 4: Access System
+  ────────────────────
+  🌐 UI:        http://localhost:8501
+  📚 API Docs:  http://localhost:8000/docs
+  🏥 Health:    http://localhost:8000/health
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🏗️  SYSTEM ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+  ┌─────────────────────────────────────────┐
+  │     Streamlit Chatbot UI (8501)         │
+  └────────────┬────────────────────────────┘
+               │
+  ┌────────────▼────────────────────────────┐
+  │  FastAPI Microservice (8000)            │
+  │  - REST Endpoints                       │
+  │  - Request Validation                   │
+  └────────────┬────────────────────────────┘
+               │
+  ┌────────────▼────────────────────────────┐
+  │  LangGraph Orchestrator                 │
+  │  - Parallel: Profile + Risk analysis   │
+  │  - Sequential: Decision + Compliance    │
+  └────────────┬────────────────────────────┘
+               │
+  ┌────┬───────┼────────┬──────────────────┐
+  │    │       │        │                  │
+  ▼    ▼       ▼        ▼                  ▼
+ 8001 8002   8003     8004                 
+Appli Risk   Decisi   Notif              
+ cant  Rules  on      System            
+ DB    DB    Synth   (Complnce)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🤖 MULTI-AGENT SYSTEM
+═══════════════════════════════════════════════════════════════════════════════
+
+  Agent 1: Applicant Profile (via ApplicantDB MCP)
+  ─────────────────────────────────────────────────
+  ✓ Income stability score calculation
+  ✓ Employment risk assessment
+  ✓ Credit history retrieval
+  ✓ Application completeness check
+
+  Agent 2: Financial Risk (via RiskRulesDB MCP)
+  ──────────────────────────────────────────────
+  ✓ Debt-to-income ratio calculation
+  ✓ Credit score risk assessment
+  ✓ Loan amount risk evaluation
+  ✓ Anomaly detection
+  ✓ Overall risk scoring
+
+  Agent 3: Loan Decision (via DecisionSynthesis MCP)
+  ───────────────────────────────────────────────────
+  ✓ Multi-factor synthesis
+  ✓ Decision classification (Approve/Reject/Manual)
+  ✓ Confidence level calculation
+  ✓ Key factor identification
+
+  Agent 4: Compliance (via NotificationSystem MCP)
+  ─────────────────────────────────────────────────
+  ✓ Case ID generation
+  ✓ Compliance action execution
+  ✓ Notification creation
+  ✓ Audit trail logging
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 DECISION SCORING ALGORITHM
+═══════════════════════════════════════════════════════════════════════════════
+
+  Factors Evaluated:
+  ┌────────────────────────────────────────────────┐
+  │ Credit Score       (25% weight)                │
+  │ Income Stability   (25% weight)                │
+  │ Employment Risk    (20% weight)                │
+  │ DTI Ratio          (15% weight)                │
+  │ Risk Score         (15% weight)                │
+  │ Anomalies          (-10% if detected)          │
+  └────────────────────────────────────────────────┘
+
+  Final Classification:
+  ┌────────────────────────────────────────────────┐
+  │ Score ≥ 0.70  →  ✅ APPROVED                  │
+  │ 0.40-0.69     →  ⏳ MANUAL_REVIEW            │
+  │ Score < 0.40  →  ❌ REJECTED                 │
+  └────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🧪 TEST THE SYSTEM
+═══════════════════════════════════════════════════════════════════════════════
+
+  Via Streamlit UI:
+  1. Go to http://localhost:8501
+  2. Click "Submit Application"
+  3. Fill in form
+  4. Click "Submit Application"
+  5. See instant decision!
+
+  Via Python Script:
+  $ python examples.py
+
+  Via API (curl):
+  $ curl -X POST http://localhost:8000/apply-loan \
+    -H "Content-Type: application/json" \
+    -d '{
+      "applicant_id": "APP001",
+      "age": 35,
+      "income": 60000,
+      "employment_type": "Employed",
+      "credit_score": 700,
+      "loan_amount": 100000,
+      "tenure_months": 60,
+      "existing_liabilities": 5000,
+      "location": "San Francisco, CA"
+    }'
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+  For Quick Start:
+  → QUICKSTART.md (5 minutes)
+  → examples.py (run samples)
+
+  For Overview:
+  → README.md (10 minutes)
+  → PROJECT_SUMMARY.md (implementation summary)
+
+  For Technical Details:
+  → CLAUDE.md ⭐ (comprehensive reference)
+  → ARCHITECTURE.md (system design)
+  → INDEX.md (complete navigation)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔍 API ENDPOINTS
+═══════════════════════════════════════════════════════════════════════════════
+
+  POST /apply-loan
+  ├─ Submit new loan application
+  └─ Returns: Full decision with factors and reasoning
+
+  GET /application/{application_id}
+  ├─ Retrieve specific application
+  └─ Returns: Complete application with decision
+
+  GET /applications
+  ├─ List all applications
+  └─ Parameters: limit, offset
+
+  GET /statistics
+  ├─ Get system statistics
+  └─ Returns: Approval rate, risk metrics, etc.
+
+  GET /health
+  ├─ Health check
+  └─ Returns: Service status
+
+  Full API Docs: http://localhost:8000/docs
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚙️  CONFIGURATION
+═══════════════════════════════════════════════════════════════════════════════
+
+  Edit src/config.py to modify:
+  • MIN_CREDIT_SCORE_APPROVED = 650
+  • MAX_DTI_RATIO_APPROVED = 0.43
+  • HIGH_RISK_THRESHOLD = 0.7
+  • MEDIUM_RISK_THRESHOLD = 0.4
+
+  Edit .env to configure:
+  • ANTHROPIC_API_KEY
+  • Service ports
+  • Environment (dev/prod)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📈 EXPECTED PERFORMANCE
+═══════════════════════════════════════════════════════════════════════════════
+
+  Response Time:       1-2 seconds
+  Profile Analysis:    100-200ms
+  Risk Analysis:       100-200ms (parallel)
+  Decision Making:     50-100ms
+  Compliance Action:   50-100ms
+
+  Throughput:          ~30-50 applications/minute
+  Scalability:         Horizontal (multiple instances)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🛑 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+  "Cannot connect to API"
+  → Check if services are running: curl http://localhost:8000/health
+  → Check if port 8000 is available: lsof -i :8000
+
+  "MCP Server not found"
+  → Check all ports: lsof -i :8001,8002,8003,8004,8000
+  → Restart services: ./start_services.sh
+
+  "ModuleNotFoundError"
+  → Install dependencies: pip install -r requirements.txt
+
+  "API Key error"
+  → Add ANTHROPIC_API_KEY to .env file
+
+  "Port already in use"
+  → Kill existing process: lsof -i :8000 | xargs kill
+  → Or change port in config.py and .env
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ VERIFICATION CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+  After starting services, verify:
+  ☐ FastAPI health:         curl http://localhost:8000/health
+  ☐ Streamlit accessible:   http://localhost:8501
+  ☐ API docs available:     http://localhost:8000/docs
+  ☐ Can submit app:         Try via Streamlit UI
+  ☐ Can check status:       Try "Check Status" tab
+  ☐ Dashboard works:        Check statistics
+  ☐ Examples run:           python examples.py
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 YOU'RE READY!
+═══════════════════════════════════════════════════════════════════════════════
+
+  Commands to get started:
+  
+  1. Install:
+     pip install -r requirements.txt
+
+  2. Configure:
+     cp .env.example .env
+     # Add your API key
+
+  3. Run:
+     ./start_services.sh
+
+  4. Access:
+     http://localhost:8501
+
+═══════════════════════════════════════════════════════════════════════════════
+
+For more information, see QUICKSTART.md or CLAUDE.md
+
+Happy lending! 🎉
